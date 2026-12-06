@@ -1,0 +1,145 @@
+{
+  "formato": 1,
+  "id": "v59sh-20261130-prueba-soyea",
+  "version": 1,
+  "nombre": "BD_CVMV59SH_U32_20 (MST_EXT_SPI_ISP_20261130_201424) — PRUEBA mando Soyea",
+  "descripcion": "Mando Soyea LKK32CMB (cliente 37 78) en lugar del 07 07, también para encender desde reposo.",
+  "estado": "sin-verificar",
+  "original": {
+    "sha256": "c5d56cf5c0d74d828bae1cec58ec5e1733f53e40b5ddabb4ee061c32fcca8866"
+  },
+  "app": {
+    "baseRam": "0x203800"
+  },
+  "compresion": {
+    "metodo": "zopfli",
+    "iteraciones": 5
+  },
+  "zonasPermitidas": [
+    {
+      "desde": "0x2AC5CB",
+      "hasta": "0x2AC5CF",
+      "motivo": "rutina IR 0x2AC571: comparación del cliente 0x0707"
+    },
+    {
+      "desde": "0x2AC6E6",
+      "hasta": "0x2AC6EA",
+      "motivo": "rutina IR: bandera del mando 0x0707"
+    },
+    {
+      "desde": "0x326CAC",
+      "hasta": "0x326E68",
+      "motivo": "tabla de saltos del reparto del mando 0x0707 (0x26B8C3)"
+    },
+    {
+      "desde": "0x2ABBCA",
+      "hasta": "0x2ABBDD",
+      "motivo": "entrada en reposo: cliente que despierta el TV"
+    },
+    {
+      "desde": "0x2ABC08",
+      "hasta": "0x2ABC20",
+      "motivo": "entrada en reposo: teclas de encendido"
+    }
+  ],
+  "parchesFijos": [
+    {
+      "direccion": "0x2AC5CB",
+      "original": "c140e0e0",
+      "nuevo": "c14f06e0",
+      "descripcion": "IR: bg.sfeqi r10,0x707 -> 0x7837 (acepta el mando Soyea en lugar del 07 07)"
+    },
+    {
+      "direccion": "0x2AC6E6",
+      "original": "c0e0e0e4",
+      "nuevo": "c0ef06e4",
+      "descripcion": "IR: bg.sfnei r7,0x707 -> 0x7837 (bandera 0x3D02D1: se usa el reparto del mando 07 07)"
+    },
+    {
+      "direccion": "0x326CAC",
+      "original": "1fb92600f7bb2600eabb26001fb92600dcbb260059ba26004cba260082b9260073ba260080ba260025ba260076b9260066ba26003fba260032ba26004ebb2600",
+      "nuevo": "40bb2600dcbb260059ba26004cba260073ba260080ba260025ba260066ba26003fba260032ba26001fb9260033bb2600eabb2600f7bb26004ebb260078bb2600",
+      "descripcion": "Reparto del mando: códigos 0x00..0x0F del Soyea al caso del botón equivalente"
+    },
+    {
+      "direccion": "0x326CFC",
+      "original": "25bb26006abb26005cbb26001fb926001fb92600",
+      "nuevo": "d6b9260082b9260076b9260096b92600a9b92600",
+      "descripcion": "Reparto del mando: códigos 0x14..0x18 del Soyea al caso del botón equivalente"
+    },
+    {
+      "direccion": "0x326D14",
+      "original": "78bb2600",
+      "nuevo": "1fb92600",
+      "descripcion": "Reparto del mando: códigos 0x1A..0x1A del Soyea al caso del botón equivalente"
+    },
+    {
+      "direccion": "0x326D1C",
+      "original": "1fb926001fb92600",
+      "nuevo": "f2ba2600a6ba2600",
+      "descripcion": "Reparto del mando: códigos 0x1C..0x1D del Soyea al caso del botón equivalente"
+    },
+    {
+      "direccion": "0x326D3C",
+      "original": "e5ba2600",
+      "nuevo": "1fb92600",
+      "descripcion": "Reparto del mando: códigos 0x24..0x24 del Soyea al caso del botón equivalente"
+    },
+    {
+      "direccion": "0x326D4C",
+      "original": "d8ba26001fb92600",
+      "nuevo": "b9bb26000fba2600",
+      "descripcion": "Reparto del mando: códigos 0x28..0x29 del Soyea al caso del botón equivalente"
+    },
+    {
+      "direccion": "0x326DC0",
+      "original": "82bc260068bc26009fbb2600",
+      "nuevo": "1fb926001fb926001fb92600",
+      "descripcion": "Reparto del mando: códigos 0x45..0x47 del Soyea al caso del botón equivalente"
+    },
+    {
+      "direccion": "0x326DE4",
+      "original": "1fb92600",
+      "nuevo": "e2b92600",
+      "descripcion": "Reparto del mando: códigos 0x4E..0x4E del Soyea al caso del botón equivalente"
+    },
+    {
+      "direccion": "0x326DF8",
+      "original": "1fb92600",
+      "nuevo": "f9b92600",
+      "descripcion": "Reparto del mando: códigos 0x53..0x53 del Soyea al caso del botón equivalente"
+    },
+    {
+      "direccion": "0x326E00",
+      "original": "46bc2600",
+      "nuevo": "1fb92600",
+      "descripcion": "Reparto del mando: códigos 0x55..0x55 del Soyea al caso del botón equivalente"
+    },
+    {
+      "direccion": "0x2ABBCA",
+      "original": "ecea6556f8077b48ecca655650e07ff8e67b49",
+      "nuevo": "ecca6556c8e00037f8e67b4850e078f8e67b49",
+      "descripcion": "Entrada en reposo: cliente que despierta el TV (RIU 0x7B48/0x7B49) 00 7F -> 37 78"
+    },
+    {
+      "direccion": "0x2ABC08",
+      "original": "50a015",
+      "nuevo": "50a00c",
+      "descripcion": "Reposo: tecla de encendido 0x7B64/0x7B6D 0x15 -> 0x0C (POWER Soyea)"
+    },
+    {
+      "direccion": "0x2ABC13",
+      "original": "1ce082",
+      "nuevo": "1ce00c",
+      "descripcion": "Reposo: tecla de encendido 0x7B65 0x82 -> 0x0C"
+    },
+    {
+      "direccion": "0x2ABC1E",
+      "original": "98e2",
+      "nuevo": "98ec",
+      "descripcion": "Reposo: tecla de encendido 0x7B6C 0x02 -> 0x0C"
+    }
+  ],
+  "opciones": [],
+  "salidasConocidas": []
+}
