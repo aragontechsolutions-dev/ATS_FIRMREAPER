@@ -7,6 +7,8 @@
 | `aeon_isa.json` | Tablas de la ISA (opcodes, codificación, letras de operandos con signo, escala, sesgo y relativo al PC). |
 | `build_cave_v2.py` | Ejemplo real de uso: genera la rutina de la v5 del LG (`cave_v2.json`). |
 | `build_cave_rca_v3.py` | Rutina de la prueba v3 del RCA: cruceta del Soyea → flechas en el reproductor USB (`cave_rca_v3.json`). |
+| `build_cave_rca_play.py` | Pruebas E1/E2 del botón ►II del RCA (reproductor USB). |
+| `build_v59sh_soyea.py` | Perfil de prueba del mando Soyea para el firmware `MST_EXT_SPI_ISP_20261130_201424.BIN` (programa BD_CVMV59SH_U32_20). |
 
 ## Origen de las tablas
 
