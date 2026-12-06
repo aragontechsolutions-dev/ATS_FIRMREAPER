@@ -42,3 +42,26 @@ SBOOT/PM y base de datos idénticos (comprobación independiente en Python).
 **Sin probar.** Dudas: si en los menús la cruceta (VOL±/CH±) mueve el cursor (las flechas de verdad van en
 PAGE UP/DOWN y PREV/NEXT); si el TV enciende desde reposo con el Soyea. Con esta prueba el mando `07 07` deja de
 funcionar; el `00 7F` y el `41 FB` siguen.
+
+## Resultado de la v1 (usuario) y diagnóstico (2026-12-06)
+**La v1 no arranca:** al terminar de programar, el TV se queda en reposo (el original se enciende solo).
+
+Revisado:
+- La cola de 6 bytes (`B0351C00` + `EDC7`) no es una suma de control del programa (probadas sumas y CRC-16 sobre
+  la app, el flujo comprimido y la app con los 0x3800 bytes sin comprimir).
+- **El bloque MS_IMG_INFO (`0x21180`) guarda la longitud de la app en flash** (`0xDEADBE` + u32 = `0x0DBB63`) y
+  FirmReaper nunca la actualiza. En los otros firmwares (ATEC, LM2SA, RCA, Konka) eso no impidió arrancar, pero
+  este programa es otra versión (2012) y su arranque podría usarla. NO SÉ si es la causa.
+- La otra posibilidad son los cambios del mando (la rutina de reposo, por ejemplo).
+
+Archivos de diagnóstico (`tools/aeon/mk_v59sh_diag.py`, Zopfli 5, CRC recalculado; recursos, SBOOT/PM y base de
+datos idénticos al original; todos válidos para FirmReaper):
+
+| Archivo | Contenido | SHA-256 |
+|---|---|---|
+| `DIAG_A_sin_cambios_recomprimido.BIN` | programa idéntico, solo recomprimido | `7e01449b2adda7b99b323d6fc426315bce1f94306d2d70a86340e38f8fa6841b` |
+| `DIAG_B_sin_cambios_recomprimido_imginfo.BIN` | A + longitud de MS_IMG_INFO actualizada | `76aa25f5c12bf8b29a402f32e3d87366ae8399ad76595e3ab55732f4387c71a4` |
+| `DIAG_C_soyea_imginfo.BIN` | cambios del mando de la v1 + longitud actualizada | `f8ad30ecabcdb7f0fc865107adc2a4b5f50649a903778e24c2a5378d0f08383e` |
+
+Lectura: A no arranca y B sí → hay que actualizar MS_IMG_INFO (cambio en FirmReaper). A y B arrancan y C no → la
+causa son los cambios del mando. Ninguno arranca → la recompresión misma (este cargador no la admite).
